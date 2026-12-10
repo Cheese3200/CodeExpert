@@ -272,15 +272,15 @@ ul {
     top: 20px
 }
 
-#title .cube {
-    width: 80px;
-    height: 80px;
-    border-radius: 14px;
-    animation: bob 2.4s ease-in-out infinite
+#title .brand-mark {
+    width: min(300px, 72vw);
+    height: auto;
+    filter: drop-shadow(0 0 22px color-mix(in oklab, var(--primary) 45%, transparent)) drop-shadow(0 0 46px color-mix(in oklab, var(--accent) 30%, transparent));
+    animation: bob 3.2s ease-in-out infinite
 }
 
 #title .logo {
-    margin-top: 24px;
+    margin-top: 12px;
     font-size: clamp(56px, 14vw, 96px)
 }
 
@@ -653,7 +653,7 @@ ul {
 }
 
 @media (prefers-reduced-motion:reduce) {
-    #title .cube {
+    #title .brand-mark {
         animation: none
     }
 }
