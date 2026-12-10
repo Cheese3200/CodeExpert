@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeExpert</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Pixelify+Sans:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:oklch(0.15 0.045 275);--fg:oklch(0.96 0.02 250);--card:oklch(0.21 0.055 278 / 85%);
+  --primary:oklch(0.86 0.19 160);--primary-deep:oklch(0.55 0.14 160);--primary-fg:oklch(0.17 0.05 200);
+  --secondary:oklch(0.32 0.08 280);--secondary-deep:oklch(0.2 0.06 280);
+  --accent:oklch(0.7 0.24 350);--accent-deep:oklch(0.45 0.18 350);
+  --muted:oklch(0.76 0.045 265);--border:oklch(0.96 0.02 250 / 16%);--danger:oklch(0.66 0.23 25);
+  --gold:oklch(0.87 0.17 92);--rock:oklch(0.52 0.045 55);--rock-dark:oklch(0.33 0.04 50);
+  --laser:oklch(0.9 0.2 150);--star:oklch(0.98 0.02 250 / 85%);
+  --sky-top:oklch(0.12 0.045 275);--sky-bottom:oklch(0.23 0.1 288);--planet:oklch(0.66 0.15 165);--planet-dark:oklch(0.4 0.11 185);
+  --display:"Pixelify Sans",ui-sans-serif,system-ui,sans-serif;--sans:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+body[data-theme="nebula"]{--sky-top:oklch(0.14 0.07 320);--sky-bottom:oklch(0.3 0.15 345);--planet:oklch(0.68 0.15 280);--planet-dark:oklch(0.4 0.14 290)}
+body[data-theme="aurora"]{--sky-top:oklch(0.13 0.04 240);--sky-bottom:oklch(0.3 0.09 185);--planet:oklch(0.72 0.12 230);--planet-dark:oklch(0.42 0.1 245)}
+body[data-theme="sunset"]{--sky-top:oklch(0.16 0.07 300);--sky-bottom:oklch(0.36 0.14 35);--planet:oklch(0.66 0.17 45);--planet-dark:oklch(0.4 0.13 30)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{color:var(--fg);font-family:var(--sans);background-color:var(--bg);
+  background-image:radial-gradient(1.5px 1.5px at 24px 36px,var(--star),transparent 100%),radial-gradient(1px 1px at 96px 148px,var(--star),transparent 100%),radial-gradient(2px 2px at 172px 62px,var(--star),transparent 100%),radial-gradient(1px 1px at 210px 204px,var(--star),transparent 100%),radial-gradient(1.5px 1.5px at 58px 232px,var(--star),transparent 100%),linear-gradient(to bottom,var(--sky-top),var(--sky-bottom));
+  background-size:260px 260px,260px 260px,260px 260px,260px 260px,260px 260px,100% 100%;background-attachment:fixed}
+h1,h2,p,ol,ul{margin:0}ol,ul{padding:0;list-style:none}
+.screen{display:none;min-height:100dvh;margin:0 auto;padding:32px 20px;width:100%;max-width:768px}
+.screen.active{display:flex;flex-direction:column}
+.display{font-family:var(--display)}
+.muted{color:var(--muted)}.gold{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:2px solid var(--border);padding:12px 20px;font-family:var(--display);font-size:18px;text-transform:uppercase;letter-spacing:.1em;cursor:pointer;color:var(--fg);background:var(--secondary);box-shadow:0 5px 0 var(--secondary-deep);transition:transform .1s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(4px);box-shadow:none}
+.btn:focus-visible,.choice:focus-visible,.back:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.btn.primary{background:var(--primary);color:var(--primary-fg);box-shadow:0 5px 0 var(--primary-deep)}
+.btn.accent{background:var(--accent);box-shadow:0 5px 0 var(--accent-deep)}
+.btn:disabled{opacity:.5;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;border:1px solid var(--border);background:var(--card);padding:6px 16px;font-family:var(--display);font-size:18px;color:var(--gold)}
+.chip small{color:var(--muted);font-size:14px}
+.logo{font-family:var(--display);color:var(--primary);line-height:1;text-shadow:0 4px 0 var(--primary-deep),0 0 36px color-mix(in oklab,var(--primary) 55%,transparent)}
+.panel{border-radius:14px;border:1px solid var(--border);background:var(--card);padding:24px}
+.panel h2{font-family:var(--display);font-size:24px;font-weight:500}
+.cube{position:relative;width:48px;height:48px;border-radius:8px;border:2px solid oklch(0.15 0.045 275 / 60%);box-shadow:0 0 24px color-mix(in oklab,var(--primary) 40%,transparent)}
+.cube::before,.cube::after{content:"";position:absolute;top:32%;height:26%;width:16%;border-radius:2px;background:var(--bg)}
+.cube::before{left:22%}.cube::after{right:22%}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes blast{0%{opacity:1;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(-50%,-160%) scale(1.3)}}
+@keyframes laser{0%{opacity:1}100%{opacity:0}}
+/* title */
+#title{align-items:center;justify-content:center;text-align:center;max-width:576px;position:relative}
+#title .chip{position:absolute;right:20px;top:20px}
+#title .cube{width:80px;height:80px;border-radius:14px;animation:bob 2.4s ease-in-out infinite}
+#title .logo{margin-top:24px;font-size:clamp(56px,14vw,96px)}
+#title .logo span{color:var(--accent)}
+.menu{margin-top:40px;display:grid;gap:16px;width:100%;max-width:384px}
+.menu .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.menu .play{padding:16px;font-size:24px}
+/* sub screens */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.back{background:none;border:0;cursor:pointer;font-family:var(--display);font-size:18px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.back:hover{color:var(--fg)}
+.screen > .logo{margin-top:32px;font-size:clamp(44px,9vw,60px)}
+.stack{margin-top:32px;display:grid;gap:18px}
+.rule{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:20px}
+.rule b{display:flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:8px;background:var(--primary);color:var(--primary-fg);font-family:var(--display);font-size:24px}
+.rule p,.panel > p{margin-top:6px;color:var(--muted);line-height:1.5}
+.choices{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px}
+.choice{border-radius:10px;border:2px solid var(--border);background:oklch(0.32 0.08 280 / 60%);color:var(--fg);padding:10px 16px;font-family:var(--display);font-size:18px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
+.choice[aria-pressed="true"]{border-color:var(--primary);background:var(--primary);color:var(--primary-fg)}
+.shop{margin-top:24px;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.item{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.item .cube{width:64px;height:64px;border-radius:10px}
+.item .btn{width:100%;margin-top:auto}
+.item .inuse{margin-top:auto;padding:12px;font-family:var(--display);font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:var(--primary)}
+/* game */
+#play{max-width:1024px;height:100dvh;padding:12px 16px}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:14px;border:1px solid var(--border);background:var(--card);padding:8px 16px;font-family:var(--display);font-size:18px}
+.hud .stats{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}
+.hud #score{font-size:24px;color:var(--gold)}
+.hud .hearts{color:var(--accent);letter-spacing:2px}.hud .hearts i{font-style:normal;opacity:.25}
+.icon{width:40px;height:40px;border-radius:8px;border:1px solid var(--border);background:var(--secondary);color:var(--fg);cursor:pointer;font-size:16px}
+.field{position:relative;margin-top:12px;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;border-radius:14px;border:1px solid var(--border)}
+.sky{position:relative;flex:1;min-height:0}
+.sky svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sky line{stroke:var(--laser);stroke-width:4;stroke-linecap:round;animation:laser .35s ease-out forwards}
+.asteroid{position:absolute}
+.rock{padding:22px 30px;background-image:radial-gradient(circle at 30% 25%,var(--rock),var(--rock-dark) 75%);border-radius:46% 54% 52% 48% / 58% 44% 56% 42%;box-shadow:inset -6px -8px 0 color-mix(in oklab,var(--rock-dark) 70%,black),0 0 24px color-mix(in oklab,var(--accent) 25%,transparent)}
+.rock.near{outline:2px solid var(--danger);outline-offset:2px}
+.rock code{display:block;white-space:pre;border-radius:6px;background:oklch(0.15 0.045 275 / 85%);padding:4px 10px;font-family:var(--mono);font-weight:700;font-size:16px}
+.rock code span{color:var(--primary)}
+.boom{position:absolute;pointer-events:none;font-family:var(--display);font-size:30px;color:var(--gold);animation:blast .7s ease-out forwards}
+.ground{position:relative;height:96px;flex-shrink:0}
+.ground .planet{position:absolute;left:50%;top:32px;width:160%;height:900px;transform:translateX(-50%);border-radius:50%;background-image:radial-gradient(ellipse at 50% 0%,var(--planet) 0%,var(--planet-dark) 70%);box-shadow:0 -6px 40px color-mix(in oklab,var(--planet) 45%,transparent)}
+.ground .cube{position:absolute;left:50%;top:-4px;width:40px;height:40px;transform:translateX(-50%)}
+.overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:16px;background:oklch(0.15 0.045 275 / 75%);backdrop-filter:blur(4px)}
+.overlay.show{display:flex}
+.overlay .panel{width:100%;max-width:448px;padding:32px;text-align:center;display:grid;gap:12px}
+.overlay h2{font-size:36px}
+#learned{margin-top:8px;min-height:24px;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#learned code{font-family:var(--mono);color:var(--primary)}
+#typed{margin-top:4px;width:100%;border-radius:14px;border:2px solid color-mix(in oklab,var(--primary) 60%,transparent);background:oklch(0.15 0.045 275 / 80%);padding:12px 16px;font-family:var(--mono);font-size:18px;color:var(--fg)}
+#typed:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in oklab,var(--primary) 40%,transparent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){#title .cube{animation:none}}
+</style>
+</head>
+<body>
+
+<main id="title" class="screen active">
+  <div class="chip">◎ <span class="points">0</span> <small>points</small></div>
+  <div class="cube" data-cube></div>
+  <h1 class="logo">Code<span>Expert</span></h1>
+  <p class="muted" style="margin-top:16px;font-size:18px">Read the code. Type the code. Save your planet.</p>
+  <nav class="menu" aria-label="Main menu">
+    <button class="btn primary play" data-go="play">▶ Play</button>
+    <div class="row">
+      <button class="btn" data-go="tutorial">Tutorial</button>
+      <button class="btn accent" data-go="shop">Shop</button>
+      <button class="btn" data-go="settings">Settings</button>
+      <button class="btn" data-go="about">About</button>
+    </div>
+  </nav>
+  <p class="display muted" style="margin-top:32px;font-size:18px">Best score <span class="gold" id="best">0</span></p>
+</main>
+
+<main id="play" class="screen">
+  <header class="hud">
+    <div class="stats">
+      <span><span class="muted">Score </span><span id="score">0</span></span>
+      <span class="hearts" id="hearts"></span>
+      <span class="muted" id="level"></span>
+    </div>
+    <div>
+      <button class="icon" id="pause" aria-label="Pause game">❚❚</button>
+      <button class="icon" data-go="title" aria-label="Quit to title screen">✕</button>
+    </div>
+  </header>
+  <div class="field" id="field">
+    <div class="sky" id="sky"><svg id="lasers" aria-hidden="true"></svg></div>
+    <div class="ground"><div class="planet"></div><div class="cube" data-cube></div></div>
+    <div class="overlay" id="pausedBox"><div class="panel">
+      <h2 style="color:var(--primary)">Paused</h2>
+      <p>The asteroids are waiting for you.</p>
+      <button class="btn primary" id="resume">Resume</button>
+    </div></div>
+    <div class="overlay" id="overBox"><div class="panel">
+      <h2 style="color:var(--accent)">Game over</h2>
+      <p class="display gold" id="finalScore" style="font-size:60px;margin:0">0</p>
+      <p>points earned and added to your shop balance.<br>Best score: <span id="overBest">0</span></p>
+      <button class="btn primary" id="again">Play again</button>
+      <button class="btn" data-go="shop">Visit the shop</button>
+      <button class="btn" data-go="title">Title screen</button>
+    </div></div>
+  </div>
+  <p id="learned" aria-live="polite">Type the code on an asteroid exactly as you see it to blast it.</p>
+  <label><span class="sr">Type the code here</span>
+    <input id="typed" placeholder="Type the code here…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+  </label>
+</main>
+
+<main id="tutorial" class="screen">
+  <div class="top"><button class="back" data-go="title">← Back</button><div class="chip">◎ <span class="points">0</span> <small>points</small></div></div>
+  <h1 class="logo">Tutorial</h1>
+  <ol class="stack" id="rules"></ol>
+  <section class="panel" style="margin-top:24px"><h2>Difficulty</h2>
+    <p><span class="gold display">Easy</span> — Slow asteroids with basic code.</p>
+    <p><span class="gold display">Medium</span> — Faster asteroids, loops and functions. Double points.</p>
+    <p><span class="gold display">Hard</span> — Complex code and little time. Triple points.</p>
+  </section>
+  <div style="margin:32px auto"><button class="btn primary" data-go="play">Start playing</button></div>
+</main>
+
+<main id="settings" class="screen">
+  <div class="top"><button class="back" data-go="title">← Back</button><div class="chip">◎ <span class="points">0</span> <small>points</small></div></div>
+  <h1 class="logo">Settings</h1>
+  <div class="stack">
+    <section class="panel"><h2>Music</h2><div class="choices" id="musicChoices" role="group" aria-label="Music"></div></section>
+    <section class="panel"><h2>Background theme</h2><div class="choices" id="themeChoices" role="group" aria-label="Background theme"></div></section>
+    <section class="panel"><h2>Difficulty</h2><div class="choices" id="diffChoices" role="group" aria-label="Difficulty"></div><p id="diffBlurb" style="margin-top:16px"></p></section>
+  </div>
+</main>
+
+<main id="shop" class="screen">
+  <div class="top"><button class="back" data-go="title">← Back</button><div class="chip">◎ <span class="points">0</span> <small>points</small></div></div>
+  <h1 class="logo">Shop</h1>
+  <p class="muted" style="margin-top:32px">Destroy asteroids to earn points, then spend them on a new color for your cube.</p>
+  <ul class="shop" id="shopList"></ul>
+</main>
+
+<main id="about" class="screen">
+  <div class="top"><button class="back" data-go="title">← Back</button><div class="chip">◎ <span class="points">0</span> <small>points</small></div></div>
+  <h1 class="logo">About us</h1>
+  <div class="stack">
+    <section class="panel"><h2 class="gold">Who we are</h2><p style="font-size:18px">We are awesome at making games.</p></section>
+    <section class="panel"><h2 class="gold">Why we made CodeExpert</h2><p style="font-size:18px">The best way to get comfortable with code is to type a lot of it. CodeExpert turns that practice into an arcade game: every asteroid you destroy is a real line of code you've read, typed and learned something about.</p></section>
+    <section class="panel"><h2 class="gold">What you'll learn</h2><p style="font-size:18px">Easy mode covers the basics like variables and math. Medium adds loops, lists and functions. Hard throws complex code at you — arrow functions, classes and more.</p></section>
+  </div>
+</main>
+
+<script>
+"use strict";
+// ---------- Data ----------
+const SNIPPETS = [
+ {
+  "tier": "basic",
+  "code": "let x = 5;",
+  "meaning": "Makes a variable called x that holds 5."
+ },
+ {
+  "tier": "basic",
+  "code": "x++;",
+  "meaning": "Adds 1 to x."
+ },
+ {
+  "tier": "basic",
+  "code": "x += 2;",
+  "meaning": "Adds 2 to x."
+ },
+ {
+  "tier": "basic",
+  "code": "let y = x * 2;",
+  "meaning": "Stores x times 2 in y."
+ },
+ {
+  "tier": "basic",
+  "code": "let on = true;",
+  "meaning": "A boolean is either true or false."
+ },
+ {
+  "tier": "basic",
+  "code": "let list = [];",
+  "meaning": "Makes an empty list (an array)."
+ },
+ {
+  "tier": "basic",
+  "code": "console.log(x);",
+  "meaning": "Prints the value of x."
+ },
+ {
+  "tier": "basic",
+  "code": "const pi = 3.14;",
+  "meaning": "const makes a value that never changes."
+ },
+ {
+  "tier": "basic",
+  "code": "let pet = \"cat\";",
+  "meaning": "Text in quotes is called a string."
+ },
+ {
+  "tier": "basic",
+  "code": "x = x - 1;",
+  "meaning": "Takes 1 away from x."
+ },
+ {
+  "tier": "basic",
+  "code": "let z = x + y;",
+  "meaning": "Adds x and y and stores the result in z."
+ },
+ {
+  "tier": "basic",
+  "code": "x > 3",
+  "meaning": "Checks whether x is bigger than 3."
+ },
+ {
+  "tier": "medium",
+  "code": "if (x > 3) { x = 0; }",
+  "meaning": "Only runs the code inside when x is bigger than 3."
+ },
+ {
+  "tier": "medium",
+  "code": "list.push(4);",
+  "meaning": "Adds 4 to the end of the list."
+ },
+ {
+  "tier": "medium",
+  "code": "let n = list.length;",
+  "meaning": "Counts how many items are in the list."
+ },
+ {
+  "tier": "medium",
+  "code": "function add(a, b) {}",
+  "meaning": "Defines a function that takes two inputs."
+ },
+ {
+  "tier": "medium",
+  "code": "return a + b;",
+  "meaning": "Sends a result back out of a function."
+ },
+ {
+  "tier": "medium",
+  "code": "while (x < 10) x++;",
+  "meaning": "Repeats until x reaches 10."
+ },
+ {
+  "tier": "medium",
+  "code": "let first = list[0];",
+  "meaning": "Lists start counting at 0."
+ },
+ {
+  "tier": "medium",
+  "code": "x === 5",
+  "meaning": "Checks that x is exactly 5."
+ },
+ {
+  "tier": "medium",
+  "code": "let user = { age: 12 };",
+  "meaning": "An object groups named values together."
+ },
+ {
+  "tier": "medium",
+  "code": "for (let i = 0; i < 5; i++) {}",
+  "meaning": "A loop that runs 5 times."
+ },
+ {
+  "tier": "medium",
+  "code": "if (on && x > 0) {}",
+  "meaning": "&& means both sides must be true."
+ },
+ {
+  "tier": "medium",
+  "code": "else { x = 1; }",
+  "meaning": "Runs when the if check was false."
+ },
+ {
+  "tier": "complex",
+  "code": "const sq = (n) => n * n;",
+  "meaning": "An arrow function that squares a number."
+ },
+ {
+  "tier": "complex",
+  "code": "list.map((n) => n * 2);",
+  "meaning": "Makes a new list with every item doubled."
+ },
+ {
+  "tier": "complex",
+  "code": "list.filter((n) => n > 2);",
+  "meaning": "Keeps only the items bigger than 2."
+ },
+ {
+  "tier": "complex",
+  "code": "const { age } = user;",
+  "meaning": "Pulls age out of an object (destructuring)."
+ },
+ {
+  "tier": "complex",
+  "code": "const copy = [...list];",
+  "meaning": "Copies a list with the spread operator."
+ },
+ {
+  "tier": "complex",
+  "code": "await fetch(url);",
+  "meaning": "Waits for data to arrive from the internet."
+ },
+ {
+  "tier": "complex",
+  "code": "try { run(); } catch (e) {}",
+  "meaning": "Catches an error instead of crashing."
+ },
+ {
+  "tier": "complex",
+  "code": "list.reduce((a, b) => a + b, 0);",
+  "meaning": "Adds up every item in the list."
+ },
+ {
+  "tier": "complex",
+  "code": "class Cat extends Pet {}",
+  "meaning": "A class that inherits from another class."
+ },
+ {
+  "tier": "complex",
+  "code": "JSON.parse(text);",
+  "meaning": "Turns JSON text into a real object."
+ },
+ {
+  "tier": "complex",
+  "code": "setTimeout(go, 1000);",
+  "meaning": "Runs go after one second."
+ },
+ {
+  "tier": "complex",
+  "code": "list.forEach((n) => print(n));",
+  "meaning": "Runs a function once for every item."
+ }
+];
+const DIFFICULTIES = {
+  easy:   { label: "Easy",   blurb: "Slow asteroids with basic code.", multiplier: 1, fallSeconds: 16, spawnEvery: 5,   tiers: ["basic"] },
+  medium: { label: "Medium", blurb: "Faster asteroids, loops and functions. Double points.", multiplier: 2, fallSeconds: 15, spawnEvery: 4.5, tiers: ["basic", "medium"] },
+  hard:   { label: "Hard",   blurb: "Complex code and little time. Triple points.", multiplier: 3, fallSeconds: 15, spawnEvery: 4, tiers: ["medium", "complex"] },
+};
+const THEMES = [["deep-space", "Deep Space"], ["nebula", "Nebula"], ["aurora", "Aurora"], ["sunset", "Sunset"]];
+const SKINS = [
+  { id: "cyan", name: "Classic Cyan", price: 0, fill: "oklch(0.85 0.14 200)" },
+  { id: "lime", name: "Lime Zap", price: 100, fill: "oklch(0.88 0.22 135)" },
+  { id: "magenta", name: "Magenta Pop", price: 250, fill: "oklch(0.7 0.26 345)" },
+  { id: "violet", name: "Violet Void", price: 400, fill: "oklch(0.68 0.22 300)" },
+  { id: "gold", name: "Solid Gold", price: 600, fill: "oklch(0.87 0.17 92)" },
+  { id: "crimson", name: "Crimson Core", price: 900, fill: "oklch(0.62 0.24 25)" },
+  { id: "rainbow", name: "Rainbow", price: 1500, fill: "linear-gradient(135deg, oklch(0.7 0.24 25), oklch(0.87 0.17 92), oklch(0.86 0.19 160), oklch(0.7 0.16 250), oklch(0.68 0.22 300))" },
+];
+const RULES = [
+  ["You are the cube", "You stand on your planet at the bottom of the screen. Asteroids fall toward it from the top."],
+  ["Read the code", "Every asteroid carries a small line of real JavaScript code."],
+  ["Type it to blast it", "Type the line into the box at the bottom exactly as you see it — capital letters, brackets and semicolons all count. Extra spaces don't. The asteroid explodes the moment you finish."],
+  ["Score points", "Each destroyed asteroid gives 1 point per character, multiplied by your difficulty. Longer code is worth more."],
+  ["Protect your planet", "You have 3 lives. Every asteroid that reaches the planet costs one. Lose them all and the game is over."],
+  ["Learn as you go", "After each hit, a short note under the game explains what that line of code does."],
+  ["Spend your points", "Points you earn are saved. Use them in the Shop to unlock new cube colors."],
+];
+const START_LIVES = 3;
+const $ = (id) => document.getElementById(id);
+
+// ---------- Saved progress ----------
+const SAVE_KEY = "codeexpert-save-v1";
+let save = { music: true, theme: "deep-space", difficulty: "easy", points: 0, best: 0, owned: ["cyan"], skin: "cyan" };
+try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); } catch {}
+if (!DIFFICULTIES[save.difficulty]) save.difficulty = "easy";
+function persist() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch {}
+  render();
+}
+
+// ---------- Music (made with Web Audio, no file needed) ----------
+const MELODY = [440, 523.25, 659.25, 523.25, 392, 493.88, 587.33, 493.88, 349.23, 440, 523.25, 440, 392, 493.88, 587.33, 659.25];
+const BASS = [110, 98, 87.31, 98];
+let audio = null, master = null, musicTimer = null, step = 0;
+function blip(freq, type, length, volume) {
+  const osc = audio.createOscillator(), gain = audio.createGain(), now = audio.currentTime;
+  osc.type = type; osc.frequency.value = freq;
+  gain.gain.setValueAtTime(volume, now);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + length);
+  osc.connect(gain); gain.connect(master); osc.start(now); osc.stop(now + length);
+}
+function startMusic() {
+  if (!save.music || !window.AudioContext) return;
+  if (!audio) { audio = new AudioContext(); master = audio.createGain(); master.gain.value = 0.06; master.connect(audio.destination); }
+  if (audio.state === "suspended") audio.resume().catch(() => {});
+  if (musicTimer === null) musicTimer = setInterval(() => {
+    if (audio.state !== "running") return;
+    blip(MELODY[step % MELODY.length], "square", 0.2, 0.5);
+    if (step % 4 === 0) blip(BASS[Math.floor(step / 4) % BASS.length], "triangle", 0.8, 1);
+    step++;
+  }, 230);
+}
+function stopMusic() { clearInterval(musicTimer); musicTimer = null; }
+addEventListener("pointerdown", startMusic);
+addEventListener("keydown", startMusic);
+
+// ---------- Screens ----------
+function go(name) {
+  document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === name));
+  if (name === "play") startGame(); else stopGame();
+  scrollTo(0, 0);
+}
+document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => go(b.dataset.go)));
+
+function choices(box, options, current, pick) {
+  box.replaceChildren(...options.map(([value, label]) => {
+    const b = document.createElement("button");
+    b.className = "choice"; b.type = "button"; b.textContent = label;
+    b.setAttribute("aria-pressed", String(value === current));
+    b.onclick = () => pick(value);
+    return b;
+  }));
+}
+
+function render() {
+  document.body.dataset.theme = save.theme;
+  document.querySelectorAll(".points").forEach((el) => (el.textContent = save.points));
+  const fill = (SKINS.find((s) => s.id === save.skin) || SKINS[0]).fill;
+  document.querySelectorAll("[data-cube]").forEach((el) => (el.style.background = fill));
+  $("best").textContent = save.best;
+
+  choices($("musicChoices"), [[true, "On"], [false, "Off"]], save.music, (v) => { save.music = v; v ? startMusic() : stopMusic(); persist(); });
+  choices($("themeChoices"), THEMES, save.theme, (v) => { save.theme = v; persist(); });
+  choices($("diffChoices"), Object.entries(DIFFICULTIES).map(([id, d]) => [id, d.label]), save.difficulty, (v) => { save.difficulty = v; persist(); });
+  $("diffBlurb").textContent = DIFFICULTIES[save.difficulty].blurb;
+
+  $("shopList").replaceChildren(...SKINS.map((item) => {
+    const li = document.createElement("li");
+    li.className = "panel item";
+    const owned = save.owned.includes(item.id), missing = item.price - save.points;
+    li.innerHTML = '<div class="cube"></div><h2></h2><p class="display gold" style="font-size:18px;margin:0"></p>';
+    li.querySelector(".cube").style.background = item.fill;
+    li.querySelector("h2").textContent = item.name;
+    li.querySelector("p").textContent = item.price === 0 ? "Free" : item.price + " points";
+    if (save.skin === item.id) {
+      const p = document.createElement("div"); p.className = "inuse"; p.textContent = "✓ In use"; li.append(p);
+    } else {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = owned ? "btn" : "btn accent"; b.textContent = owned ? "Use" : "Buy";
+      b.setAttribute("aria-label", (owned ? "Use " : "Buy ") + item.name);
+      b.disabled = !owned && missing > 0;
+      b.onclick = () => {
+        if (!owned) { if (save.points < item.price) return; save.points -= item.price; save.owned.push(item.id); }
+        save.skin = item.id; persist();
+      };
+      li.append(b);
+      if (!owned && missing > 0) { const s = document.createElement("small"); s.className = "muted"; s.textContent = missing + " more points needed"; li.append(s); }
+    }
+    return li;
+  }));
+}
+
+$("rules").replaceChildren(...RULES.map(([title, text], i) => {
+  const li = document.createElement("li");
+  li.className = "panel rule";
+  li.innerHTML = "<b></b><div><h2></h2><p></p></div>";
+  li.querySelector("b").textContent = i + 1;
+  li.querySelector("h2").textContent = title;
+  li.querySelector("p").textContent = text;
+  return li;
+}));
+
+// ---------- The game ----------
+const normalize = (text) => text.trim().replace(/\s+/g, " ");
+const pointsFor = (code) => code.replace(/\s/g, "").length * DIFFICULTIES[save.difficulty].multiplier;
+let game = null, frameId = 0;
+const sky = $("sky"), typed = $("typed");
+
+function startGame() {
+  stopGame();
+  sky.querySelectorAll(".asteroid,.boom").forEach((el) => el.remove());
+  $("lasers").replaceChildren();
+  const cfg = DIFFICULTIES[save.difficulty];
+  game = { cfg, pool: SNIPPETS.filter((s) => cfg.tiers.includes(s.tier)), asteroids: [], spawnIn: 0.6, elapsed: 0, lives: START_LIVES, score: 0, status: "playing", last: performance.now() };
+  $("level").textContent = cfg.label + " x" + cfg.multiplier;
+  $("learned").textContent = "Type the code on an asteroid exactly as you see it to blast it.";
+  typed.value = ""; typed.disabled = false;
+  $("pausedBox").classList.remove("show"); $("overBox").classList.remove("show");
+  $("pause").hidden = false;
+  hud();
+  typed.focus();
+  frameId = requestAnimationFrame(frame);
+}
+function stopGame() { cancelAnimationFrame(frameId); if (game) game.status = "stopped"; }
+
+function hud() {
+  $("score").textContent = game.score;
+  $("hearts").innerHTML = "♥".repeat(game.lives) + "<i>" + "♥".repeat(START_LIVES - game.lives) + "</i>";
+  $("hearts").setAttribute("aria-label", game.lives + " lives left");
+}
+
+function paint(a) {
+  const text = typed.value;
+  const matched = text !== "" && a.code.startsWith(text) ? text.length : 0;
+  a.el.style.left = a.x + "%";
+  a.el.style.top = a.y * 100 + "%";
+  a.el.style.transform = "translate(-" + a.x + "%, -100%)";
+  a.rock.classList.toggle("near", a.y > 0.7);
+  a.hit.textContent = a.code.slice(0, matched);
+  a.rest.textContent = a.code.slice(matched);
+}
+
+function spawn() {
+  const onScreen = new Set(game.asteroids.map((a) => a.code));
+  const options = game.pool.filter((s) => !onScreen.has(s.code));
+  const pick = options[Math.floor(Math.random() * options.length)];
+  if (!pick) return;
+  const el = document.createElement("div"); el.className = "asteroid";
+  const rock = document.createElement("div"); rock.className = "rock";
+  const code = document.createElement("code"), hit = document.createElement("span"), rest = document.createTextNode("");
+  code.append(hit, rest); rock.append(code); el.append(rock); sky.append(el);
+  const a = { ...pick, x: 4 + Math.random() * 92, y: 0, speed: 1 / game.cfg.fallSeconds, el, rock, hit, rest };
+  game.asteroids.push(a);
+  paint(a);
+}
+
+function frame(now) {
+  if (!game || game.status !== "playing") return;
+  const dt = Math.min(0.05, (now - game.last) / 1000);
+  game.last = now;
+  game.elapsed += dt;
+  const ramp = Math.min(1.6, 1 + game.elapsed / 150); // slowly speeds up
+  game.spawnIn -= dt;
+  if (game.spawnIn <= 0) { spawn(); game.spawnIn = game.cfg.spawnEvery / ramp; }
+  game.asteroids = game.asteroids.filter((a) => {
+    a.y += a.speed * dt * ramp;
+    if (a.y < 1) { paint(a); return true; }
+    a.el.remove(); game.lives = Math.max(0, game.lives - 1); return false;
+  });
+  hud();
+  if (game.lives === 0) return gameOver();
+  frameId = requestAnimationFrame(frame);
+}
+
+function gameOver() {
+  game.status = "over";
+  typed.disabled = true; $("pause").hidden = true;
+  if (game.score > save.best) save.best = game.score;
+  persist();
+  $("finalScore").textContent = game.score;
+  $("overBest").textContent = save.best;
+  $("overBox").classList.add("show");
+}
+
+typed.addEventListener("input", () => {
+  if (!game || game.status !== "playing") return;
+  const wanted = normalize(typed.value);
+  let target = null;
+  if (wanted) for (const a of game.asteroids) if (normalize(a.code) === wanted && (!target || a.y > target.y)) target = a;
+  if (!target) { game.asteroids.forEach(paint); return; }
+  const points = pointsFor(target.code);
+  game.asteroids = game.asteroids.filter((a) => a !== target);
+  target.el.remove();
+  game.score += points; save.points += points; persist(); hud();
+  // laser + floating points
+  const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+  line.setAttribute("x1", "50%"); line.setAttribute("y1", "100%");
+  line.setAttribute("x2", target.x + "%"); line.setAttribute("y2", target.y * 100 + "%");
+  line.addEventListener("animationend", () => line.remove());
+  $("lasers").append(line);
+  const boom = document.createElement("div");
+  boom.className = "boom"; boom.textContent = "+" + points;
+  boom.style.left = target.x + "%"; boom.style.top = target.y * 100 + "%";
+  boom.addEventListener("animationend", () => boom.remove());
+  sky.append(boom);
+  const learned = $("learned"), code = document.createElement("code");
+  code.textContent = target.code;
+  learned.replaceChildren(code, " — " + target.meaning);
+  typed.value = "";
+  game.asteroids.forEach(paint);
+});
+
+function setPaused(paused) {
+  if (!game || (game.status !== "playing" && game.status !== "paused")) return;
+  game.status = paused ? "paused" : "playing";
+  $("pausedBox").classList.toggle("show", paused);
+  typed.disabled = paused;
+  if (!paused) { game.last = performance.now(); typed.focus(); frameId = requestAnimationFrame(frame); }
+}
+$("pause").onclick = () => setPaused(game.status === "playing");
+$("resume").onclick = () => setPaused(false);
+$("again").onclick = startGame;
+$("field").addEventListener("pointerdown", (e) => { if (game && game.status === "playing" && e.target.tagName !== "BUTTON") setTimeout(() => typed.focus()); });
+
+render();
+</script>
+</body>
+</html>
