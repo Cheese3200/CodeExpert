@@ -1,186 +1,42 @@
 "use strict";
 // ---------- Data ----------
 const SNIPPETS = [
-    {
-        "tier": "basic",
-        "code": "let x = 5;",
-        "meaning": "Makes a variable called x that holds 5."
-    },
-    {
-        "tier": "basic",
-        "code": "x++;",
-        "meaning": "Adds 1 to x."
-    },
-    {
-        "tier": "basic",
-        "code": "x += 2;",
-        "meaning": "Adds 2 to x."
-    },
-    {
-        "tier": "basic",
-        "code": "let y = x * 2;",
-        "meaning": "Stores x times 2 in y."
-    },
-    {
-        "tier": "basic",
-        "code": "let on = true;",
-        "meaning": "A boolean is either true or false."
-    },
-    {
-        "tier": "basic",
-        "code": "let list = [];",
-        "meaning": "Makes an empty list (an array)."
-    },
-    {
-        "tier": "basic",
-        "code": "console.log(x);",
-        "meaning": "Prints the value of x."
-    },
-    {
-        "tier": "basic",
-        "code": "const pi = 3.14;",
-        "meaning": "const makes a value that never changes."
-    },
-    {
-        "tier": "basic",
-        "code": "let pet = \"cat\";",
-        "meaning": "Text in quotes is called a string."
-    },
-    {
-        "tier": "basic",
-        "code": "x = x - 1;",
-        "meaning": "Takes 1 away from x."
-    },
-    {
-        "tier": "basic",
-        "code": "let z = x + y;",
-        "meaning": "Adds x and y and stores the result in z."
-    },
-    {
-        "tier": "basic",
-        "code": "x > 3",
-        "meaning": "Checks whether x is bigger than 3."
-    },
-    {
-        "tier": "medium",
-        "code": "if (x > 3) { x = 0; }",
-        "meaning": "Only runs the code inside when x is bigger than 3."
-    },
-    {
-        "tier": "medium",
-        "code": "list.push(4);",
-        "meaning": "Adds 4 to the end of the list."
-    },
-    {
-        "tier": "medium",
-        "code": "let n = list.length;",
-        "meaning": "Counts how many items are in the list."
-    },
-    {
-        "tier": "medium",
-        "code": "function add(a, b) {}",
-        "meaning": "Defines a function that takes two inputs."
-    },
-    {
-        "tier": "medium",
-        "code": "return a + b;",
-        "meaning": "Sends a result back out of a function."
-    },
-    {
-        "tier": "medium",
-        "code": "while (x < 10) x++;",
-        "meaning": "Repeats until x reaches 10."
-    },
-    {
-        "tier": "medium",
-        "code": "let first = list[0];",
-        "meaning": "Lists start counting at 0."
-    },
-    {
-        "tier": "medium",
-        "code": "x === 5",
-        "meaning": "Checks that x is exactly 5."
-    },
-    {
-        "tier": "medium",
-        "code": "let user = { age: 12 };",
-        "meaning": "An object groups named values together."
-    },
-    {
-        "tier": "medium",
-        "code": "for (let i = 0; i < 5; i++) {}",
-        "meaning": "A loop that runs 5 times."
-    },
-    {
-        "tier": "medium",
-        "code": "if (on && x > 0) {}",
-        "meaning": "&& means both sides must be true."
-    },
-    {
-        "tier": "medium",
-        "code": "else { x = 1; }",
-        "meaning": "Runs when the if check was false."
-    },
-    {
-        "tier": "complex",
-        "code": "const sq = (n) => n * n;",
-        "meaning": "An arrow function that squares a number."
-    },
-    {
-        "tier": "complex",
-        "code": "list.map((n) => n * 2);",
-        "meaning": "Makes a new list with every item doubled."
-    },
-    {
-        "tier": "complex",
-        "code": "list.filter((n) => n > 2);",
-        "meaning": "Keeps only the items bigger than 2."
-    },
-    {
-        "tier": "complex",
-        "code": "const { age } = user;",
-        "meaning": "Pulls age out of an object (destructuring)."
-    },
-    {
-        "tier": "complex",
-        "code": "const copy = [...list];",
-        "meaning": "Copies a list with the spread operator."
-    },
-    {
-        "tier": "complex",
-        "code": "await fetch(url);",
-        "meaning": "Waits for data to arrive from the internet."
-    },
-    {
-        "tier": "complex",
-        "code": "try { run(); } catch (e) {}",
-        "meaning": "Catches an error instead of crashing."
-    },
-    {
-        "tier": "complex",
-        "code": "list.reduce((a, b) => a + b, 0);",
-        "meaning": "Adds up every item in the list."
-    },
-    {
-        "tier": "complex",
-        "code": "class Cat extends Pet {}",
-        "meaning": "A class that inherits from another class."
-    },
-    {
-        "tier": "complex",
-        "code": "JSON.parse(text);",
-        "meaning": "Turns JSON text into a real object."
-    },
-    {
-        "tier": "complex",
-        "code": "setTimeout(go, 1000);",
-        "meaning": "Runs go after one second."
-    },
-    {
-        "tier": "complex",
-        "code": "list.forEach((n) => print(n));",
-        "meaning": "Runs a function once for every item."
-    }
+    { tier: "basic", code: "let x = 5;", meaning: "Makes a variable called x that holds 5." },
+    { tier: "basic", code: "x++;", meaning: "Adds 1 to x." },
+    { tier: "basic", code: "x += 2;", meaning: "Adds 2 to x." },
+    { tier: "basic", code: "let y = x * 2;", meaning: "Stores x times 2 in y." },
+    { tier: "basic", code: "let on = true;", meaning: "A boolean is either true or false." },
+    { tier: "basic", code: "let list = [];", meaning: "Makes an empty list (an array)." },
+    { tier: "basic", code: "console.log(x);", meaning: "Prints the value of x." },
+    { tier: "basic", code: "const pi = 3.14;", meaning: "const makes a value that never changes." },
+    { tier: "basic", code: "let pet = \"cat\";", meaning: "Text in quotes is called a string." },
+    { tier: "basic", code: "x = x - 1;", meaning: "Takes 1 away from x." },
+    { tier: "basic", code: "let z = x + y;", meaning: "Adds x and y and stores the result in z." },
+    { tier: "basic", code: "x > 3", meaning: "Checks whether x is bigger than 3." },
+    { tier: "medium", code: "if (x > 3) { x = 0; }", meaning: "Only runs the code inside when x is bigger than 3." },
+    { tier: "medium", code: "list.push(4);", meaning: "Adds 4 to the end of the list." },
+    { tier: "medium", code: "let n = list.length;", meaning: "Counts how many items are in the list." },
+    { tier: "medium", code: "function add(a, b) {}", meaning: "Defines a function that takes two inputs." },
+    { tier: "medium", code: "return a + b;", meaning: "Sends a result back out of a function." },
+    { tier: "medium", code: "while (x < 10) x++;", meaning: "Repeats until x reaches 10." },
+    { tier: "medium", code: "let first = list[0];", meaning: "Lists start counting at 0." },
+    { tier: "medium", code: "x === 5", meaning: "Checks that x is exactly 5." },
+    { tier: "medium", code: "let user = { age: 12 };", meaning: "An object groups named values together." },
+    { tier: "medium", code: "for (let i = 0; i < 5; i++) {}", meaning: "A loop that runs 5 times." },
+    { tier: "medium", code: "if (on && x > 0) {}", meaning: "&& means both sides must be true." },
+    { tier: "medium", code: "else { x = 1; }", meaning: "Runs when the if check was false." },
+    { tier: "complex", code: "const sq = (n) => n * n;", meaning: "An arrow function that squares a number." },
+    { tier: "complex", code: "list.map((n) => n * 2);", meaning: "Makes a new list with every item doubled." },
+    { tier: "complex", code: "list.filter((n) => n > 2);", meaning: "Keeps only the items bigger than 2." },
+    { tier: "complex", code: "const { age } = user;", meaning: "Pulls age out of an object (destructuring)." },
+    { tier: "complex", code: "const copy = [...list];", meaning: "Copies a list with the spread operator." },
+    { tier: "complex", code: "await fetch(url);", meaning: "Waits for data to arrive from the internet." },
+    { tier: "complex", code: "try { run(); } catch (e) {}", meaning: "Catches an error instead of crashing." },
+    { tier: "complex", code: "list.reduce((a, b) => a + b, 0);", meaning: "Adds up every item in the list." },
+    { tier: "complex", code: "class Cat extends Pet {}", meaning: "A class that inherits from another class." },
+    { tier: "complex", code: "JSON.parse(text);", meaning: "Turns JSON text into a real object." },
+    { tier: "complex", code: "setTimeout(go, 1000);", meaning: "Runs go after one second." },
+    { tier: "complex", code: "list.forEach((n) => print(n));", meaning: "Runs a function once for every item." }
 ];
 const DIFFICULTIES = {
     easy: { label: "Easy", blurb: "Slow asteroids with basic code.", multiplier: 1, fallSeconds: 16, spawnEvery: 5, tiers: ["basic"] },
@@ -220,8 +76,8 @@ function persist() {
 }
 
 // ---------- Music (made with Web Audio, no file needed) ----------
-const MELODY = [440, 523.25, 659.25, 523.25, 392, 493.88, 587.33, 493.88, 349.23, 440, 523.25, 440, 392, 493.88, 587.33, 659.25];
-const BASS = [110, 98, 87.31, 98];
+const MELODY = [293.66, 349.23, 440, 523.25, 440, 392, 349.23, 329.63, 293.66, 392, 440, 587.33, 523.25, 440, 392, 349.23];
+const BASS = [73.42, 87.31, 98, 110];
 let audio = null, master = null, musicTimer = null, step = 0;
 function blip(freq, type, length, volume) {
     const osc = audio.createOscillator(), gain = audio.createGain(), now = audio.currentTime;
@@ -232,14 +88,18 @@ function blip(freq, type, length, volume) {
 }
 function startMusic() {
     if (!save.music || !window.AudioContext) return;
-    if (!audio) { audio = new AudioContext(); master = audio.createGain(); master.gain.value = 0.06; master.connect(audio.destination); }
+    if (!audio) { audio = new AudioContext(); master = audio.createGain(); master.gain.value = 0.12; master.connect(audio.destination); }
     if (audio.state === "suspended") audio.resume().catch(() => { });
     if (musicTimer === null) musicTimer = setInterval(() => {
         if (audio.state !== "running") return;
-        blip(MELODY[step % MELODY.length], "square", 0.2, 0.5);
-        if (step % 4 === 0) blip(BASS[Math.floor(step / 4) % BASS.length], "triangle", 0.8, 1);
+        blip(MELODY[step % MELODY.length], "triangle", 0.55, 0.35);
+        if (step % 2 === 0) blip(MELODY[(step + 7) % MELODY.length] * 2, "sine", 0.9, 0.12);
+        if (step % 4 === 0) {
+            blip(BASS[Math.floor(step / 4) % BASS.length], "sine", 1.8, 0.65);
+            blip(BASS[Math.floor(step / 4) % BASS.length] * 2, "triangle", 1.2, 0.12);
+        }
         step++;
-    }, 230);
+    }, 430);
 }
 function stopMusic() { clearInterval(musicTimer); musicTimer = null; }
 addEventListener("pointerdown", startMusic);
